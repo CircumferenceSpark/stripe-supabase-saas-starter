@@ -11,6 +11,16 @@ metadata:
 
 Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-stripe-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node "$HOME/.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs" --json || node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.claude/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs` and global `-g` installs at `~/.agents/skills/stripe-kit/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -19,16 +29,6 @@ Apply this skill when working on tasks involving:
 - Deduplicating at-least-once and out-of-order Stripe webhook deliveries via a durable transactional event ledger
 - Passing deterministic `idempotencyKey` options on every mutating Stripe Checkout or Subscription API call
 - Reconciling authoritative subscription entitlements by fetching fresh Stripe state instead of trusting stale event order
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-stripe-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.claude/skills/stripe-kit/scripts/check-stripe-kit.mjs`, or `.cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs`.)*
 
 ## Architecture & Implementation Rules
 

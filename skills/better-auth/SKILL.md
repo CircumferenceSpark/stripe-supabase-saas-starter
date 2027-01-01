@@ -11,6 +11,16 @@ metadata:
 
 Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-better-auth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/better-auth/scripts/check-better-auth.mjs --json || node "$HOME/.agents/skills/better-auth/scripts/check-better-auth.mjs" --json || node "%USERPROFILE%/.agents/skills/better-auth/scripts/check-better-auth.mjs" --json || node .claude/skills/better-auth/scripts/check-better-auth.mjs --json || node .cursor/skills/better-auth/scripts/check-better-auth.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/better-auth/scripts/check-better-auth.mjs`, `.claude/skills/better-auth/scripts/check-better-auth.mjs`, `.cursor/skills/better-auth/scripts/check-better-auth.mjs` and global `-g` installs at `~/.agents/skills/better-auth/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Locking down CSRF and cross-origin cookie behavior via `trustedOrigins` and `advanced.defaultCookieAttributes`
 - Verifying authenticated sessions server-side in middleware or route handlers via `auth.api.getSession({ headers })`
 - Configuring safe `accountLinking` rules and email verification requirements before granting session access
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-better-auth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/better-auth/scripts/check-better-auth.mjs --json || node .claude/skills/better-auth/scripts/check-better-auth.mjs --json || node .cursor/skills/better-auth/scripts/check-better-auth.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/better-auth/scripts/check-better-auth.mjs`, `.claude/skills/better-auth/scripts/check-better-auth.mjs`, or `.cursor/skills/better-auth/scripts/check-better-auth.mjs`.)*
 
 ## Architecture & Implementation Rules
 

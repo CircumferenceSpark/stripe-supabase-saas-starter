@@ -11,6 +11,16 @@ metadata:
 
 Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines.
 
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-billing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/billing/scripts/check-billing.mjs --json || node "$HOME/.agents/skills/billing/scripts/check-billing.mjs" --json || node "%USERPROFILE%/.agents/skills/billing/scripts/check-billing.mjs" --json || node .claude/skills/billing/scripts/check-billing.mjs --json || node .cursor/skills/billing/scripts/check-billing.mjs --json
+```
+
+*(Resolves both project-local installs at `.agents/skills/billing/scripts/check-billing.mjs`, `.claude/skills/billing/scripts/check-billing.mjs`, `.cursor/skills/billing/scripts/check-billing.mjs` and global `-g` installs at `~/.agents/skills/billing/`.)*
+
 ## When to Use
 
 Apply this skill when working on tasks involving:
@@ -21,16 +31,6 @@ Apply this skill when working on tasks involving:
 - Separating billing payment-retry grace periods from immediate feature entitlement revocation logic
 - Building immutable double-entry billing ledgers supporting credit notes, partial refunds, and audit trails
 - Preventing race conditions during seat-count changes, billing-cycle anchor shifts, and end-of-period invoice close
-
-## Workspace & Compiler Baseline Check (Step 1)
-
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-billing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
-
-```console
-node .agents/skills/billing/scripts/check-billing.mjs --json || node .claude/skills/billing/scripts/check-billing.mjs --json || node .cursor/skills/billing/scripts/check-billing.mjs --json
-```
-
-*(Automatically resolves whether the skill is installed at `.agents/skills/billing/scripts/check-billing.mjs`, `.claude/skills/billing/scripts/check-billing.mjs`, or `.cursor/skills/billing/scripts/check-billing.mjs`.)*
 
 ## Architecture & Implementation Rules
 
