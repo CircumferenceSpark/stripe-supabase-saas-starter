@@ -4,7 +4,7 @@ description: "Production Better Auth TypeScript identity engineering covering ty
 license: MIT
 metadata:
   category: "Auth Identity And Security"
-  version: "1.7.2"
+  version: "2.4.0"
 ---
 
 # Better Auth
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Locking down CSRF and cross-origin cookie behavior via `trustedOrigins` and `advanced.defaultCookieAttributes`
 - Verifying authenticated sessions server-side in middleware or route handlers via `auth.api.getSession({ headers })`
 - Configuring safe `accountLinking` rules and email verification requirements before granting session access
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-better-auth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/better-auth/scripts/check-better-auth.mjs --json || node .claude/skills/better-auth/scripts/check-better-auth.mjs --json || node .cursor/skills/better-auth/scripts/check-better-auth.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/better-auth/scripts/check-better-auth.mjs`, `.claude/skills/better-auth/scripts/check-better-auth.mjs`, or `.cursor/skills/better-auth/scripts/check-better-auth.mjs`.)*
 
 ## Architecture & Implementation Rules
 

@@ -4,7 +4,7 @@ description: "Production SaaS billing engine covering second-resolution mid-cycl
 license: MIT
 metadata:
   category: "Payments And Billing"
-  version: "1.7.2"
+  version: "2.4.0"
 ---
 
 # Billing
@@ -21,6 +21,16 @@ Apply this skill when working on tasks involving:
 - Separating billing payment-retry grace periods from immediate feature entitlement revocation logic
 - Building immutable double-entry billing ledgers supporting credit notes, partial refunds, and audit trails
 - Preventing race conditions during seat-count changes, billing-cycle anchor shifts, and end-of-period invoice close
+
+## Workspace & Compiler Baseline Check (Step 1)
+
+When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), immediately run the bundled `check-billing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+
+```console
+node .agents/skills/billing/scripts/check-billing.mjs --json || node .claude/skills/billing/scripts/check-billing.mjs --json || node .cursor/skills/billing/scripts/check-billing.mjs --json
+```
+
+*(Automatically resolves whether the skill is installed at `.agents/skills/billing/scripts/check-billing.mjs`, `.claude/skills/billing/scripts/check-billing.mjs`, or `.cursor/skills/billing/scripts/check-billing.mjs`.)*
 
 ## Architecture & Implementation Rules
 
