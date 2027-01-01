@@ -1,0 +1,13 @@
+{
+  "name": "@circumferencespark/stripe-supabase-saas-starter",
+  "version": "2.4.0",
+  "private": true,
+  "type": "module",
+  "description": "Production AI coding agent skills and workspace verification rules (supabase-kit, stripe-kit, stripe, billing, better-auth).",
+  "scripts": {
+    "postinstall": "node skills/supabase-kit/scripts/check-supabase-kit.mjs --json",
+    "prepare": "node skills/supabase-kit/scripts/check-supabase-kit.mjs --json",
+    "check": "node skills/supabase-kit/scripts/check-supabase-kit.mjs --json",
+    "test": "node skills/supabase-kit/scripts/check-supabase-kit.mjs --json"
+  }
+}
