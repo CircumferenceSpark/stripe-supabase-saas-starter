@@ -16,10 +16,10 @@ Production SaaS billing engine covering second-resolution mid-cycle plan prorati
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-billing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/billing/scripts/check-billing.mjs --json || node "$HOME/.agents/skills/billing/scripts/check-billing.mjs" --json || node "%USERPROFILE%/.agents/skills/billing/scripts/check-billing.mjs" --json || node .claude/skills/billing/scripts/check-billing.mjs --json || node .cursor/skills/billing/scripts/check-billing.mjs --json
+node .agents/skills/billing/scripts/check-billing.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/billing/scripts/check-billing.mjs`, `.claude/skills/billing/scripts/check-billing.mjs`, `.cursor/skills/billing/scripts/check-billing.mjs` and global `-g` installs at `~/.agents/skills/billing/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/billing/scripts/check-billing.mjs --json` or `node .cursor/skills/billing/scripts/check-billing.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-billing.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

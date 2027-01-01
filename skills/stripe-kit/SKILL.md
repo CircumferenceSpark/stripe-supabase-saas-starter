@@ -16,10 +16,10 @@ Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.co
 When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-stripe-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
 
 ```console
-node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node "$HOME/.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs" --json || node "%USERPROFILE%/.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs" --json || node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json || node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
+node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
 ```
 
-*(Resolves both project-local installs at `.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.claude/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs` and global `-g` installs at `~/.agents/skills/stripe-kit/`.)*
+*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` or `node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-stripe-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
