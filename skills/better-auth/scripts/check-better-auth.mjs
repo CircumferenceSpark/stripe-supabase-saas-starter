@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CircumferenceSpark/stripe-supabase-saas-starter (edition 8eadaa34d5ba)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "better-auth";
 const SKILL_TITLE = "Better Auth";

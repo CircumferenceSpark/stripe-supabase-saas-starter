@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CircumferenceSpark/stripe-supabase-saas-starter (edition f6116e135530)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "stripe";
 const SKILL_TITLE = "Stripe";

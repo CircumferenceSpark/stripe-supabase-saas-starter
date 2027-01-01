@@ -4,6 +4,7 @@
 // Repository Baseline Suite: CircumferenceSpark/stripe-supabase-saas-starter (edition c305bb0302c3)
 import fs from 'node:fs';
 import path from 'node:path';
+import strictest from '@tsconfig/strictest';
 
 const SKILL_SLUG = "ai-video-gen-kit";
 const SKILL_TITLE = "AI Video Gen Kit";
