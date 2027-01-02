@@ -1,6 +1,6 @@
 ---
 name: supabase-kit
-description: "Production Supabase PostgreSQL engineering covering mandatory `FORCE ROW LEVEL SECURITY`, `(SELECT auth.uid())` initPlan optimization, `SET search_path = ''` helpers, and RLS-aligned indexes."
+description: "Production Supabase PostgreSQL engineering covering mandatory `FORCE ROW LEVEL SECURITY`, `(SELECT auth.uid())` initPlan optimization, `SET search_path = ''` helpers, and RLS-aligned indexes. Includes bundled read-only workspace baseline inspector (`node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Postgres BaaS & Row-Level Security"
@@ -11,7 +11,7 @@ metadata:
 
 Production Supabase PostgreSQL engineering covering mandatory `FORCE ROW LEVEL SECURITY`, `(SELECT auth.uid())` initPlan optimization, `SET search_path = ''` helpers, and RLS-aligned indexes.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@supabase-kit -y && node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/supabase-kit/scripts/check-supabase-kit.mjs`, `.cursor/skills/supabase-kit/scripts/check-supabase-kit.mjs`, or `.claude/skills/supabase-kit/scripts/check-supabase-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json` (or `node .cursor/skills/supabase-kit/scripts/check-supabase-kit.mjs --json` / `node .claude/skills/supabase-kit/scripts/check-supabase-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

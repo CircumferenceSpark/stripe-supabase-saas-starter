@@ -1,6 +1,6 @@
 ---
 name: better-auth
-description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins."
+description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins. Includes bundled read-only workspace baseline inspector (`node .agents/skills/better-auth/scripts/check-better-auth.mjs --json`)."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,7 +11,7 @@ metadata:
 
 Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@better-auth -y && node .agents/skills/better-auth/scripts/check-better-auth.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/better-auth/scripts/check-better-auth.mjs`, `.cursor/skills/better-auth/scripts/check-better-auth.mjs`, or `.claude/skills/better-auth/scripts/check-better-auth.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/better-auth/scripts/check-better-auth.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --json` (or `node .cursor/skills/better-auth/scripts/check-better-auth.mjs --json` / `node .claude/skills/better-auth/scripts/check-better-auth.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

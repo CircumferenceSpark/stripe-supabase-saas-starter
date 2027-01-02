@@ -1,6 +1,6 @@
 ---
 name: billing
-description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines."
+description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines. Includes bundled read-only workspace baseline inspector (`node .agents/skills/billing/scripts/check-billing.mjs --json`)."
 license: MIT
 metadata:
   category: "Payments And Billing"
@@ -11,7 +11,7 @@ metadata:
 
 Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@billing -y && node .agents/skills/billing/scripts/check-billing.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/billing/scripts/check-billing.mjs`, `.cursor/skills/billing/scripts/check-billing.mjs`, or `.claude/skills/billing/scripts/check-billing.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/billing/scripts/check-billing.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/billing/scripts/check-billing.mjs --json` (or `node .cursor/skills/billing/scripts/check-billing.mjs --json` / `node .claude/skills/billing/scripts/check-billing.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/billing/scripts/check-billing.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 

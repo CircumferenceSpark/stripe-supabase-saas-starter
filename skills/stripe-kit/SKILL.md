@@ -1,6 +1,6 @@
 ---
 name: stripe-kit
-description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys."
+description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys. Includes bundled read-only workspace baseline inspector (`node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json`)."
 license: MIT
 metadata:
   category: "Payments & Subscription Billing"
@@ -11,7 +11,7 @@ metadata:
 
 Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys.
 
-## Quick Start
+## Quick Start & Implementation Workflow
 
 Install this skill and inspect the current workspace baseline:
 
@@ -19,11 +19,9 @@ Install this skill and inspect the current workspace baseline:
 npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@stripe-kit -y && node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
 ```
 
-To inspect an existing workspace where the skill is already installed (under `.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs`, or `.claude/skills/stripe-kit/scripts/check-stripe-kit.mjs`), run the read-only baseline check from the project root:
-
-```console
-node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
-```
+1. **Baseline Workspace Scan**: Run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` (or `node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` / `node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json`) from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass (`node:fs`/`node:path` only, exit code `0`) before modifying files.
+2. **Apply Architecture Rules**: Implement composable changes aligned with the JSON baseline report and the reference patterns below.
+3. **Post-Edit Verification**: Run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --strict` to verify all baseline gates pass before finalizing.
 
 ## When to Use
 
