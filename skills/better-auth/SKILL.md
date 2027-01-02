@@ -39,13 +39,13 @@ Apply this skill when working on tasks involving:
 ## Architecture & Implementation Rules
 
 ### 1. Server Hardening, Trusted Origins & Secondary Storage Hygiene
-- Source `secrets` (`>= 32` high-entropy bytes) and `baseURL` strictly from validated runtime environment variables; fail startup immediately if `BETTER_AUTH_SECRET` is missing or short.
+- Source `secret` (`>= 32` high-entropy bytes) and `baseURL` strictly from validated runtime environment variables; fail startup immediately if `BETTER_AUTH_SECRET` is missing or short.
 - Pin an explicit `trustedOrigins` allowlist (never wildcards) and enforce `advanced.useSecureCookies: true` with `httpOnly: true`, `sameSite: 'lax'`, and a custom `cookiePrefix` in production.
 - Wire Redis into `secondaryStorage` (`get`, `set` with TTL, `delete`) and set `rateLimit.storage = 'secondary-storage'` so session validation and brute-force throttling stay consistent across horizontally scaled replicas.
 - Keep `session.cookieCache` TTL short (e.g., 60-300 seconds) and bypass cache (`disableCookieCache: true`) on privilege-sensitive endpoints so revoked sessions cannot survive in signed cookie caches.
 
 ### 2. Plugin Composition, Rate-Limit Rules & Multi-Tenant Boundaries
-- Configure fine-grained `rateLimit.customRules` with tight windows on `/sign-in/email`, `/sign-up/email`, `/two-factor/verify-totp`, and `/request-passwords-reset` to stop credential stuffing.
+- Configure fine-grained `rateLimit.customRules` with tight windows on `/sign-in/email`, `/sign-up/email`, `/two-factor/verify-totp`, and `/request-password-reset` to stop credential stuffing.
 - Scope multi-tenant data queries to `session.session.activeOrganizationId` verified against the `organization` plugin membership table instead of trusting an arbitrary `orgId` header from the client.
 - Use `twoFactor` with an explicit `issuer` name, encrypted TOTP secrets, and single-use backup codes, enforcing 2FA checks before sensitive org-admin mutations.
 - Mirror every server plugin in the matching `createAuthClient({ plugins: [...] })` factory so TypeScript types and client actions stay strictly synchronized with server routes.
@@ -80,7 +80,7 @@ export function createBetterAuthServer(
   return betterAuth({
     appName: cfg.appName,
     baseURL: cfg.baseUrl,
-    secrets: cfg.authSecret,
+    secret: cfg.authSecret,
     database: drizzleAdapter(db, { provider: 'pg', schema }),
     secondaryStorage: {
       get: (key) => redisStore.get(`ba:${key}`),
@@ -108,7 +108,7 @@ export function createBetterAuthServer(
         '/sign-in/email': { window: 60, max: 5 },
         '/sign-up/email': { window: 60, max: 5 },
         '/two-factor/verify-totp': { window: 60, max: 5 },
-        '/request-passwords-reset': { window: 300, max: 3 },
+        '/request-password-reset': { window: 300, max: 3 },
       },
     },
     advanced: {
@@ -126,27 +126,27 @@ export function createBetterAuthServer(
 
 ## Better Auth Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Better Auth modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Better Auth architectural gates (`secretLengthGuardAndSecondaryStorage`, `endpointRateLimitAndEmailVerification`, `hardenedCookiesAndTwoFactorOrgPlugins`, `noWildcardTrustedOriginsInBetterAuthHygiene`) before modifying files:
+When implementing, refactoring, or auditing Better Auth modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.tsx` files, and Better Auth architectural gates (`secretLengthGuardAndSecondaryStorage`, `endpointRateLimitAndEmailVerification`, `hardenedCookiesAndTwoFactorOrgPlugins`, `noWildcardTrustedOriginsInBetterAuthHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/better-auth/scripts/check-better-auth.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/better-auth` or `.claude/skills/better-auth`, run the corresponding `scripts/check-better-auth.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/better-auth`, `.claude/skills/better-auth`, `.windsurf/skills/better-auth`, or `skills/better-auth`, replace `.agents/skills/better-auth` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`betterAuthPackageReady`, `targetFilesFound`, `secretLengthGuardAndSecondaryStorage`, `endpointRateLimitAndEmailVerification`, `hardenedCookiesAndTwoFactorOrgPlugins`, `noWildcardTrustedOriginsInBetterAuthHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`betterAuthPackageReady`, `targetFilesFound`, `secretLengthGuardAndSecondaryStorage`, `endpointRateLimitAndEmailVerification`, `hardenedCookiesAndTwoFactorOrgPlugins`, `noWildcardTrustedOriginsInBetterAuthHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `betterAuthPackageReady`, `targetFilesFound`, `secretLengthGuardAndSecondaryStorage`, `endpointRateLimitAndEmailVerification`, `hardenedCookiesAndTwoFactorOrgPlugins`, or `noWildcardTrustedOriginsInBetterAuthHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Better Auth manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect the Better Auth server factory, database adapter schema, `secondaryStorage` client, and enabled plugin list before modifying auth routes or session checks. Run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect the Better Auth server factory, database adapter schema, `secondaryStorage` client, and enabled plugin list before modifying auth routes or session checks.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/better-auth/scripts/check-better-auth.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

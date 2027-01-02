@@ -120,27 +120,27 @@ COMMIT;
 
 ## Supabase Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Supabase Kit modules, use the bundled read-only workspace inspector to inspect `supabase/config.toml`, `supabase/migrations/20261227_tenant_rls_policies.sql`, `package.json`, target `*.sql` files, and Supabase Kit architectural gates (`enableAndForceRowLevelSecurityWithIndexes`, `securityDefinerPinnedSearchPathAndRevokeAnon`, `perCommandAuthenticatedPoliciesWithCheck`, `noUnpinnedSecurityDefinerOrBareAuthUidInRlsHygiene`) before modifying files:
+When implementing, refactoring, or auditing Supabase Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `supabase/config.toml`, `supabase/migrations/20261227_tenant_rls_policies.sql`, `package.json`, target `*.sql` files, and Supabase Kit architectural gates (`enableAndForceRowLevelSecurityWithIndexes`, `securityDefinerPinnedSearchPathAndRevokeAnon`, `perCommandAuthenticatedPoliciesWithCheck`, `noUnpinnedSecurityDefinerOrBareAuthUidInRlsHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/supabase-kit` or `.claude/skills/supabase-kit`, run the corresponding `scripts/check-supabase-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/supabase-kit`, `.claude/skills/supabase-kit`, `.windsurf/skills/supabase-kit`, or `skills/supabase-kit`, replace `.agents/skills/supabase-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`supabaseConfigAndMigrationReady`, `targetFilesFound`, `enableAndForceRowLevelSecurityWithIndexes`, `securityDefinerPinnedSearchPathAndRevokeAnon`, `perCommandAuthenticatedPoliciesWithCheck`, `noUnpinnedSecurityDefinerOrBareAuthUidInRlsHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`supabaseConfigAndMigrationReady`, `targetFilesFound`, `enableAndForceRowLevelSecurityWithIndexes`, `securityDefinerPinnedSearchPathAndRevokeAnon`, `perCommandAuthenticatedPoliciesWithCheck`, `noUnpinnedSecurityDefinerOrBareAuthUidInRlsHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `supabaseConfigAndMigrationReady`, `targetFilesFound`, `enableAndForceRowLevelSecurityWithIndexes`, `securityDefinerPinnedSearchPathAndRevokeAnon`, `perCommandAuthenticatedPoliciesWithCheck`, or `noUnpinnedSecurityDefinerOrBareAuthUidInRlsHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Supabase Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Audit every `public` schema table for `ENABLE`/`FORCE ROW LEVEL SECURITY`, policy `WITH CHECK` guards, `SET search_path = ''` helpers, and covering indexes before applying Supabase migrations. Run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Audit every `public` schema table for `ENABLE`/`FORCE ROW LEVEL SECURITY`, policy `WITH CHECK` guards, `SET search_path = ''` helpers, and covering indexes before applying Supabase migrations.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 

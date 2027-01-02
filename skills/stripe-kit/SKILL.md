@@ -123,27 +123,27 @@ export function createIdempotentCheckout(
 
 ## Stripe Kit Workspace & Architecture Baseline Check (Baseline CLI)
 
-When implementing, refactoring, or auditing Stripe Kit modules, use the bundled read-only workspace inspector to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Stripe Kit architectural gates (`rawBufferConstructEventAndTryClaimEvent`, `authoritativeSubscriptionRetrieveSync`, `deterministicCheckoutIdempotencyKey`, `noParsedObjectConstructEventInStripeKitHygiene`) before modifying files:
+When implementing, refactoring, or auditing Stripe Kit modules, run the bundled zero-dependency, read-only workspace inspector (`node:fs`/`node:path` only, no `npm install` required) first to inspect `package.json`, `tsconfig.json`, target `*.ts, *.js, *.mjs` files, and Stripe Kit architectural gates (`rawBufferConstructEventAndTryClaimEvent`, `authoritativeSubscriptionRetrieveSync`, `deterministicCheckoutIdempotencyKey`, `noParsedObjectConstructEventInStripeKitHygiene`) in one pass instead of manual file-by-file probing:
 
 ```console
 node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
 ```
 
-*(If loaded from `.cursor/skills/stripe-kit` or `.claude/skills/stripe-kit`, run the corresponding `scripts/check-stripe-kit.mjs` path from the workspace root.)*
+*(If this skill was loaded from `.cursor/skills/stripe-kit`, `.claude/skills/stripe-kit`, `.windsurf/skills/stripe-kit`, or `skills/stripe-kit`, replace `.agents/skills/stripe-kit` with that skill directory path when running from the workspace root.)*
 
 | Flag | Description |
 | :--- | :--- |
-| `--json` | Emit structured JSON workspace diagnostics (`stripeKitPackageReady`, `targetFilesFound`, `rawBufferConstructEventAndTryClaimEvent`, `authoritativeSubscriptionRetrieveSync`, `deterministicCheckoutIdempotencyKey`, `noParsedObjectConstructEventInStripeKitHygiene`, `strictPassed`, `recommendations`) |
+| `--json` | Emit structured JSON workspace diagnostics with exit code `0` (`stripeKitPackageReady`, `targetFilesFound`, `rawBufferConstructEventAndTryClaimEvent`, `authoritativeSubscriptionRetrieveSync`, `deterministicCheckoutIdempotencyKey`, `noParsedObjectConstructEventInStripeKitHygiene`, `strictPassed`, `recommendations`) |
 | `--strict` | Exit with code 1 if `stripeKitPackageReady`, `targetFilesFound`, `rawBufferConstructEventAndTryClaimEvent`, `authoritativeSubscriptionRetrieveSync`, `deterministicCheckoutIdempotencyKey`, or `noParsedObjectConstructEventInStripeKitHygiene` fail (supported alone or combined with `--json` / `--schema`) |
 | `--schema` | Print resolved Stripe Kit manifest inventory, matched files per gate, and anti-pattern diagnostics |
 | `--cwd <dir>` | Inspect a target workspace directory instead of the current working directory |
 
 ## Implementation Workflow
 
-1. Inspect raw-body webhook middleware wiring, `tryClaimEvent` database uniqueness constraints, and outbound `idempotencyKey` naming before modifying billing handlers. Run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` from the workspace root to inspect active workspace baseline settings in one read-only pass.
+1. **Baseline Workspace Scan**: Run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` from the workspace root first to capture active manifests, target file inventory, and baseline gate status in one read-only pass. Inspect raw-body webhook middleware wiring, `tryClaimEvent` database uniqueness constraints, and outbound `idempotencyKey` naming before modifying billing handlers.
 2. Implement composable changes following `references/architecture-rules.md`.
 3. Add or update deterministic tests covering nominal paths, boundary conditions, and failure states.
-4. Verify workspace baseline invariants with `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --strict` and walk through `references/verification-checklist.md` before finalizing.
+4. **Post-Edit Verification**: Run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --strict` to verify workspace baseline invariants and walk through `references/verification-checklist.md` before finalizing.
 
 ## Additional References
 
