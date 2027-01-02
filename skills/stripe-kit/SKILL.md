@@ -1,6 +1,6 @@
 ---
 name: stripe-kit
-description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys (run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` first to inspect workspace baseline)"
+description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys."
 license: MIT
 metadata:
   category: "Payments & Subscription Billing"
@@ -11,15 +11,19 @@ metadata:
 
 Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-stripe-kit.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@stripe-kit -y && node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/stripe-kit/scripts/check-stripe-kit.mjs`, `.cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs`, or `.claude/skills/stripe-kit/scripts/check-stripe-kit.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` or `node .cursor/skills/stripe-kit/scripts/check-stripe-kit.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-stripe-kit.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

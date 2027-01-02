@@ -1,6 +1,6 @@
 ---
 name: better-auth
-description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins (run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --json` first to inspect workspace baseline)"
+description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins."
 license: MIT
 metadata:
   category: "Auth Identity And Security"
@@ -11,15 +11,19 @@ metadata:
 
 Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-better-auth.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@better-auth -y && node .agents/skills/better-auth/scripts/check-better-auth.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/better-auth/scripts/check-better-auth.mjs`, `.cursor/skills/better-auth/scripts/check-better-auth.mjs`, or `.claude/skills/better-auth/scripts/check-better-auth.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/better-auth/scripts/check-better-auth.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/better-auth/scripts/check-better-auth.mjs --json` or `node .cursor/skills/better-auth/scripts/check-better-auth.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-better-auth.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 

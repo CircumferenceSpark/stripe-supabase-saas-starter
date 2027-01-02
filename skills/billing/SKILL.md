@@ -1,6 +1,6 @@
 ---
 name: billing
-description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines (run `node .agents/skills/billing/scripts/check-billing.mjs --json` first to inspect workspace baseline)"
+description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines."
 license: MIT
 metadata:
   category: "Payments And Billing"
@@ -11,15 +11,19 @@ metadata:
 
 Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines.
 
-## Workspace & Compiler Baseline Check (Step 1)
+## Quick Start
 
-When this skill is active in an AI coding agent (`Cursor`, `Claude Code`, `Windsurf`, `OpenCode`, `Codex`, or `Cline`), run the bundled `check-billing.mjs --json` workspace diagnostic script from the project root as Step 1 before generating, refactoring, or reviewing code:
+Install this skill and inspect the current workspace baseline:
+
+```console
+npx -y skills add CircumferenceSpark/stripe-supabase-saas-starter@billing -y && node .agents/skills/billing/scripts/check-billing.mjs --json
+```
+
+To inspect an existing workspace where the skill is already installed (under `.agents/skills/billing/scripts/check-billing.mjs`, `.cursor/skills/billing/scripts/check-billing.mjs`, or `.claude/skills/billing/scripts/check-billing.mjs`), run the read-only baseline check from the project root:
 
 ```console
 node .agents/skills/billing/scripts/check-billing.mjs --json
 ```
-
-*(If installed under Claude Code or Cursor project paths, run `node .claude/skills/billing/scripts/check-billing.mjs --json` or `node .cursor/skills/billing/scripts/check-billing.mjs --json`; for global `-g` installs, run `node <skill-dir>/scripts/check-billing.mjs --json` using the directory of this `SKILL.md` file.)*
 
 ## When to Use
 
