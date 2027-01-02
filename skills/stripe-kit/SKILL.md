@@ -4,7 +4,7 @@ description: "Production Stripe billing engineering kit verifying raw-body `stri
 license: MIT
 metadata:
   category: "Payments & Subscription Billing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Stripe Kit

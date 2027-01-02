@@ -4,7 +4,7 @@ description: "Production Supabase PostgreSQL engineering covering mandatory `FOR
 license: MIT
 metadata:
   category: "Postgres BaaS & Row-Level Security"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Supabase Kit

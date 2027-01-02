@@ -4,7 +4,7 @@ description: "Production SaaS billing engine covering second-resolution mid-cycl
 license: MIT
 metadata:
   category: "Payments And Billing"
-  version: "2.4.0"
+  version: "2.4.1"
 ---
 
 # Billing
