@@ -1,6 +1,6 @@
 ---
 name: better-auth
-description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins."
+description: "Production Better Auth TypeScript identity engineering covering typed database adapters, Redis `secondaryStorage` session acceleration, strict `trustedOrigins`, per-route rate limits, and 2FA/organization plugins (run `node .agents/skills/better-auth/scripts/check-better-auth.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Auth Identity And Security"

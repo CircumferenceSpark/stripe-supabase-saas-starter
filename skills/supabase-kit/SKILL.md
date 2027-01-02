@@ -1,6 +1,6 @@
 ---
 name: supabase-kit
-description: "Production Supabase PostgreSQL engineering covering mandatory `FORCE ROW LEVEL SECURITY`, `(SELECT auth.uid())` initPlan optimization, `SET search_path = ''` helpers, and RLS-aligned indexes."
+description: "Production Supabase PostgreSQL engineering covering mandatory `FORCE ROW LEVEL SECURITY`, `(SELECT auth.uid())` initPlan optimization, `SET search_path = ''` helpers, and RLS-aligned indexes (run `node .agents/skills/supabase-kit/scripts/check-supabase-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Postgres BaaS & Row-Level Security"

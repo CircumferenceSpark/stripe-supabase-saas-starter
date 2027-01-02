@@ -1,6 +1,6 @@
 ---
 name: billing
-description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines."
+description: "Production SaaS billing engine covering second-resolution mid-cycle plan proration, idempotent graduated usage metering, double-entry immutable invoices, and grace-period entitlement state machines (run `node .agents/skills/billing/scripts/check-billing.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Payments And Billing"

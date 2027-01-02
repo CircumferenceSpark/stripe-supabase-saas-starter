@@ -1,6 +1,6 @@
 ---
 name: stripe-kit
-description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys."
+description: "Production Stripe billing engineering kit verifying raw-body `stripe.webhooks.constructEvent` signatures, persisting atomic `event.id` deduplication records, syncing canonical subscription state, and enforcing idempotency keys (run `node .agents/skills/stripe-kit/scripts/check-stripe-kit.mjs --json` first to inspect workspace baseline)"
 license: MIT
 metadata:
   category: "Payments & Subscription Billing"
